@@ -1,0 +1,73 @@
+﻿<?xml version="1.0"?>
+<SyntaxDefinition name="ST" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+	<Color name="InsertedLineColor" foreground="Black" background="#85FF77"/>
+	<Color name="RemovedLineColor" foreground="Black" background="#FF8995"/>
+    <Color name="BlockCommentColor" foreground="Green" />
+    <Color name="STKeyWords" foreground="Blue" />
+	<Color name="STOperators" foreground="Red" />
+	<RuleSet ignoreCase="true">
+		
+		<Keywords color="STKeyWords">
+			<Word>IF</Word>
+			<Word>THEN</Word>
+			<Word>ELSE</Word>
+			<Word>ELSIF</Word>
+			<Word>END_IF</Word>
+			<Word>FOR</Word>
+			<Word>TO</Word>
+			<Word>BY</Word>
+			<Word>DO</Word>
+			<Word>END_FOR</Word>
+			<Word>CASE</Word>
+			<Word>OF</Word>
+			<Word>END_CASE</Word>
+			<Word>WHILE</Word>
+			<Word>END_WHILE</Word>
+			<Word>REPEAT</Word>
+			<Word>UNTIL</Word>
+			<Word>END_REPEAT</Word>
+			<Word>EXIT</Word>
+			<Word>AND</Word>
+			<Word>MOD</Word>
+			<Word>NOT</Word>
+		  <Word>XOR</Word>
+		  <Word>OR</Word>
+		  <Word>TRUE</Word>
+		  <Word>FALSE</Word>
+	    </Keywords>
+		
+		<Keywords color="STOperators">
+		  <Word>.</Word>
+		  <Word>[</Word>
+		  <Word>]</Word>
+		  <Word>:=</Word>
+		  <Word>-</Word>
+		  <Word>**</Word>
+		  <Word>/</Word>
+		  <Word>;</Word>
+
+		  <Word>+</Word>
+
+		</Keywords>
+		<Span multiline="true"
+          
+            color = "BlockCommentColor"
+           >
+        <Begin>\(\*</Begin>
+        <End>\*\)</End>
+      </Span>
+	  
+	  <Span
+          
+            color="InsertedLineColor">
+        <Begin>\+\+</Begin>
+      </Span>
+	   <Span
+          
+            color="RemovedLineColor">
+        <Begin>\-\-</Begin>
+      </Span>
+	  
+
+</RuleSet>
+</SyntaxDefinition>

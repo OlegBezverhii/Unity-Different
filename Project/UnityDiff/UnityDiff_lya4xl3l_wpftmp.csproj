@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C368B829-0619-43A6-B20E-EFC6436DCDD7}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>UnityDiff</RootNamespace>
+    <AssemblyName>UnityDiff</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>file_compare.ico</ApplicationIcon>
+    <StartupObject>UnityDiff.App</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="BaseReportElement.cs" />
+    <Compile Include="CompareCmd.cs" />
+    <Compile Include="ElementCompareStatus.cs" />
+    <Compile Include="IOSLineRow.cs" />
+    <Compile Include="LongestCommonSubsequence\Cell.cs" />
+    <Compile Include="LongestCommonSubsequence\LCS.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Model.cs" />
+    <Compile Include="ProgressDialog.xaml.cs">
+      <DependentUpon>ProgressDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ProgressDialogViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <DependentUpon>Settings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="ReportElement.cs" />
+    <Compile Include="StatusReport.cs" />
+    <Compile Include="TextCompare\LineInfo.cs" />
+    <Compile Include="TextCompare\LineType.cs" />
+    <Compile Include="TextCompare\TextCompare.cs" />
+    <Compile Include="UnityFiles\Address.cs" />
+    <Compile Include="UnityFiles\Attrib.cs" />
+    <Compile Include="UnityFiles\Bandwith.cs" />
+    <Compile Include="UnityFiles\BaseUnityProgram.cs" />
+    <Compile Include="UnityFiles\CommParameters.cs" />
+    <Compile Include="UnityFiles\ConfigDumper.cs" />
+    <Compile Include="UnityFiles\ContentHeader.cs" />
+    <Compile Include="UnityFiles\DDTSource.cs" />
+    <Compile Include="UnityFiles\EFBSource.cs" />
+    <Compile Include="UnityFiles\EFSource.cs" />
+    <Compile Include="UnityFiles\FBExchangeFile.cs" />
+    <Compile Include="UnityFiles\FBProgram.cs" />
+    <Compile Include="UnityFiles\FBSource.cs" />
+    <Compile Include="UnityFiles\FileHeader.cs" />
+    <Compile Include="UnityFiles\IdentProgram.cs" />
+    <Compile Include="UnityFiles\InstanceElementDesc.cs" />
+    <Compile Include="UnityFiles\IOConf.cs" />
+    <Compile Include="UnityFiles\PLC.cs" />
+    <Compile Include="UnityFiles\STExchangeFile.cs" />
+    <Compile Include="UnityFiles\UnityProgram.cs" />
+    <Compile Include="UnityFiles\VariableInit.cs" />
+    <Compile Include="UnityFiles\Variables.cs" />
+    <Compile Include="UnityFiles\ZEFExchangeFile.cs" />
+    <Compile Include="VariableComparer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resources" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="app.manifest" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\st.xshd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <ItemGroup>
+    <ReferencePath Include="X:\Analiz\UnityDiff\Project\UnityDiff\bin\Debug\ICSharpCode.AvalonEdit.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\mscorlib.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\PresentationCore.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\PresentationFramework.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Core.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.IO.Compression.FileSystem.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Windows.Controls.Ribbon.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Xaml.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Xml.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Xml.Linq.dll" />
+    <ReferencePath Include="X:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\WindowsBase.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="X:\Analiz\UnityDiff\Project\UnityDiff\obj\Debug\MainWindow.g.cs" />
+    <Compile Include="X:\Analiz\UnityDiff\Project\UnityDiff\obj\Debug\ProgressDialog.g.cs" />
+    <Compile Include="X:\Analiz\UnityDiff\Project\UnityDiff\obj\Debug\App.g.cs" />
+    <Compile Include="X:\Analiz\UnityDiff\Project\UnityDiff\obj\Debug\UnityDiff_Content.g.cs" />
+  </ItemGroup>
+</Project>

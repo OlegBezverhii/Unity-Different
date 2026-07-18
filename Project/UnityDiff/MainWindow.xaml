@@ -1,0 +1,206 @@
+<RibbonWindow
+	x:Class="UnityDiff.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:UnityDiff" xmlns:r="clr-namespace:System.Windows.Controls.Ribbon;assembly=System.Windows.Controls.Ribbon"
+	Title="Unity DIFF version 1"
+	Height="465.416"
+	Width="1101.871"
+	Icon="IMG/compare.png">
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				Width="200" />
+			<ColumnDefinition
+				Width="291*" />
+			<ColumnDefinition
+				Width="291*" />
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="auto" />
+			<RowDefinition
+				Height="auto" />
+			<RowDefinition
+				Height="215*" />
+			<RowDefinition
+				Height="auto" />
+			<RowDefinition
+				Height="83*" />
+			<RowDefinition
+				Height="auto" />
+		</Grid.RowDefinitions>
+		<r:Ribbon
+			Grid.ColumnSpan="3">
+			<r:Ribbon.ApplicationMenu>
+				<r:RibbonApplicationMenu>
+					<r:RibbonApplicationMenuItem
+						Name="ExitMenuItem"
+						Header="Выход"
+						ImageSource="logout.png"
+						Click="ExitMenuItem_Click" />
+				</r:RibbonApplicationMenu>
+			</r:Ribbon.ApplicationMenu>
+			<r:RibbonTab
+				Name="ribbonTab">
+				<r:RibbonGroup Header="Файл">
+					<r:RibbonButton
+						Name="CompareButton"
+						LargeImageSource="IMG/compare.png"
+						Label="Открыть и сравнить"
+						Command="{Binding CompareCommand}" />
+				</r:RibbonGroup>
+				<r:RibbonGroup Header="Вид">
+					<r:RibbonButton
+						Name="PrevChangeButton"
+						Label="Предыдущее"
+						LargeImageSource="IMG/arrow_top.png"
+						IsEnabled="False"
+						Click="PrevChangeButton_Click" />
+					<r:RibbonButton
+						Name="NextChangeButton"
+						Label="Следующее"
+						LargeImageSource="IMG/arrow_bottom.png"
+						IsEnabled="False"
+						Click="NextChangeButton_Click" />
+					<r:RibbonToggleButton
+						Name="IOTableButton"
+						Label="Таблица IO"
+						LargeImageSource="IMG/opened-folder.png"
+						IsEnabled="False"
+						Checked="IOTableButton_Checked"
+						Unchecked="IOTableButton_Unchecked" />
+				</r:RibbonGroup>
+				<r:RibbonGroup Header="Отчёт">
+					<r:RibbonButton
+						Name="SaveDiffButton"
+						Label="Сохранить diff"
+						IsEnabled="{Binding HasComparison}"
+						Click="SaveDiffButton_Click" />
+					<r:RibbonButton
+						Name="SaveFullButton"
+						Label="Сохранить полный"
+						IsEnabled="{Binding HasComparison}"
+						Click="SaveFullButton_Click" />
+				</r:RibbonGroup>
+			</r:RibbonTab>
+		</r:Ribbon>
+		<TreeView
+			Name="projectTree"
+			Grid.Row="2"
+			SelectedValuePath="document"
+			Grid.RowSpan="3"
+			ItemsSource="{Binding ReportItems}"
+			SelectedItemChanged="projectTree_SelectedItemChanged">
+			<ItemsControl.ItemTemplate>
+				<HierarchicalDataTemplate
+					ItemsSource="{Binding Path=Items}">
+					<TextBlock
+						Text="{Binding Header}" />
+				</HierarchicalDataTemplate>
+			</ItemsControl.ItemTemplate>
+			<ItemsControl.ItemContainerStyle>
+				<Style
+					TargetType="{x:Type TreeViewItem}">
+					<Style.Triggers>
+						<DataTrigger
+							Value="0"
+							Binding="{Binding Path=Status}">
+							<Setter
+								Property="Background"
+								Value="#FFFFFFFF" />
+						</DataTrigger>
+						<DataTrigger
+							Value="1"
+							Binding="{Binding Path=Status}">
+							<Setter
+								Property="Background"
+								Value="#FF7BF1A6" />
+						</DataTrigger>
+						<DataTrigger
+							Value="2"
+							Binding="{Binding Path=Status}">
+							<Setter
+								Property="Background"
+								Value="#FFF1867B" />
+						</DataTrigger>
+						<DataTrigger
+							Value="3"
+							Binding="{Binding Path=Status}">
+							<Setter
+								Property="Background"
+								Value="#FFF5F565" />
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</ItemsControl.ItemContainerStyle>
+		</TreeView>
+		<GridSplitter
+			Grid.Row="1"
+			ResizeDirection="Columns"
+			Width="3"
+			Grid.RowSpan="2" />
+		<TextBox
+			Name="textBlockFilenameOld"
+			Grid.Row="1"
+			Grid.Column="1"
+			IsEnabled="False"
+			Text="{Binding filenameOld}" />
+		<TextBox
+			Name="textBlockFilenameNew"
+			Grid.Row="1"
+			Grid.Column="2"
+			IsEnabled="False"
+			Text="{Binding filenameNew}" />
+		<avalonEdit:TextEditor xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+			Name="oldDocument"
+			Grid.Row="2"
+			Grid.Column="1"
+			Grid.RowSpan="3"
+			IsEnabled="True"
+			FontFamily="Consolas"
+			ShowLineNumbers="True"
+			FontSize="10pt" />
+		<avalonEdit:TextEditor xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+			Name="newDocument"
+			Grid.Row="2"
+			Grid.Column="2"
+			Grid.RowSpan="3"
+			IsEnabled="True"
+			FontFamily="Consolas"
+			ShowLineNumbers="True"
+			FontSize="10pt" />
+		<DataGrid
+			Name="IOTable"
+			Grid.Row="2"
+			Grid.Column="1"
+			Grid.ColumnSpan="2"
+			Grid.RowSpan="3"
+			Visibility="Collapsed"
+			AutoGenerateColumns="False"
+			IsReadOnly="True"
+			LoadingRow="IOTable_LoadingRow">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="IP" Binding="{Binding IP}" Width="130" />
+				<DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="150" />
+				<DataGridTextColumn Header="RD Master" Binding="{Binding RDMaster}" Width="100" />
+				<DataGridTextColumn Header="RD Count" Binding="{Binding RDCount}" Width="80" />
+				<DataGridTextColumn Header="WR Master" Binding="{Binding WRMaster}" Width="100" />
+				<DataGridTextColumn Header="WR Count" Binding="{Binding WRCount}" Width="80" />
+				<DataGridTextColumn Header="Health" Binding="{Binding HealthTimeOut}" Width="70" />
+				<DataGridTextColumn Header="RepRate" Binding="{Binding RepRate}" Width="70" />
+			</DataGrid.Columns>
+		</DataGrid>
+		<GridSplitter
+			Grid.Row="3"
+			Height="3"
+			Grid.Column="1"
+			Grid.ColumnSpan="2"
+			ResizeDirection="Rows"
+			HorizontalAlignment="Stretch" />
+		<StatusBar
+			Grid.Row="5"
+			Grid.ColumnSpan="3">
+			<Label
+				Name="loadingStatus"
+				Content="{Binding StatusCaption}" />
+		</StatusBar>
+	</Grid>
+</RibbonWindow>

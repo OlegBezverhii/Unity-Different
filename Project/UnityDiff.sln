@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnityDiff", "UnityDiff\UnityDiff.csproj", "{C368B829-0619-43A6-B20E-EFC6436DCDD7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C368B829-0619-43A6-B20E-EFC6436DCDD7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C368B829-0619-43A6-B20E-EFC6436DCDD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C368B829-0619-43A6-B20E-EFC6436DCDD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C368B829-0619-43A6-B20E-EFC6436DCDD7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

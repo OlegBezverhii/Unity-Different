@@ -1,0 +1,43 @@
+<Window
+	x:Class="UnityDiff.ProgressDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:UnityDiff"
+	Title="Обработка"
+	Height="160.805"
+	Width="423.305"
+	ResizeMode="NoResize"
+	Icon="IMG/compare.png"
+	WindowStartupLocation="CenterOwner"
+	Topmost="True"
+	WindowStyle="None"
+	AllowsTransparency="True">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="auto" />
+			<RowDefinition
+				Height="auto" />
+			<RowDefinition
+				Height="auto" />
+			<RowDefinition
+				Height="auto" />
+		</Grid.RowDefinitions>
+		<TextBlock
+			HorizontalAlignment="Left"
+			Margin="30,10,0,0"
+			Grid.Row="0"
+			Text="{Binding ProgressStatus}" />
+		<ProgressBar
+			Grid.Row="1"
+			Height="20"
+			Margin="20,5,20,0"
+			Value="{Binding FullProgress}" />
+		<TextBlock
+			Grid.Row="2"
+			Margin="30,5,0,0"
+			Text="{Binding TaskStatus}" />
+		<ProgressBar
+			Grid.Row="3"
+			Height="20"
+			Margin="20,5,20,0"
+			Value="{Binding TaskProgress}" />
+	</Grid>
+</Window>
