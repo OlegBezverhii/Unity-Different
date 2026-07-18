@@ -1,2 +1,4 @@
 # Unity-Different
-Программа для сравнения файлов форматов xef проектов Unity Pro XL Schneider Electric
+Программа для сравнения файлов форматов xef проектов Unity Pro XL Schneider Electric.
+
+Спасибо ребятам из Нефтеавтоматики за идею - это моё видение программы.
