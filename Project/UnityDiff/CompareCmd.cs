@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Text;
 using System.Windows;
 using System.Windows.Input;
 using System.Xml.Linq;
@@ -524,55 +525,38 @@ namespace UnityDiff
 				if (dialog.FileName != "")
 				{
 					string a = dialog.SafeFileName.Substring(dialog.SafeFileName.IndexOf('.'));
+					string filePath = dialog.FileName;
 					if (a == ".zef")
 					{
-						if (Directory.Exists("Temp\\ZefFile\\"))
-						{
-							Directory.Delete("Temp\\ZefFile\\", true);
-						}
-						ZipFile.ExtractToDirectory(dialog.FileName, "Temp\\ZefFile\\");
-						rawXml = File.ReadAllText("Temp\\ZefFile\\unitpro.xef");
-						FileStream stream = File.OpenRead("Temp\\ZefFile\\unitpro.xef");
-						XmlSerializer xmlSerializer = new XmlSerializer(typeof(ZEFExchangeFile));
-						xmlSerializer.UnknownNode += this.Serializer_UnknownNode;
-						xmlSerializer.UnknownAttribute += this.Serializer_UnknownAttribute;
-						xmlSerializer.UnknownElement += this.Serializer_UnknownElement;
-						result = (ZEFExchangeFile)xmlSerializer.Deserialize(stream);
-						stream.Close();
+						string tempDir = "Temp\\ZefFile_" + Guid.NewGuid().ToString("N");
+						ZipFile.ExtractToDirectory(filePath, tempDir);
+						filePath = tempDir + "\\unitpro.xef";
+						rawXml = File.ReadAllText(filePath);
 					}
-					if (a == ".xef")
+					if (a == ".xef" || a == ".xdb" || a == ".xst")
 					{
-						rawXml = File.ReadAllText(dialog.FileName);
-						FileStream stream = File.OpenRead(dialog.FileName);
-						XmlSerializer xmlSerializer2 = new XmlSerializer(typeof(ZEFExchangeFile));
-						xmlSerializer2.UnknownNode += this.Serializer_UnknownNode;
-						xmlSerializer2.UnknownAttribute += this.Serializer_UnknownAttribute;
-						xmlSerializer2.UnknownElement += this.Serializer_UnknownElement;
-						result = (ZEFExchangeFile)xmlSerializer2.Deserialize(stream);
-						stream.Close();
+						rawXml = File.ReadAllText(filePath);
 					}
-					if (a == ".xdb")
+
+					rawXml = NormalizeXmlRoot(rawXml);
+
+					Type t = typeof(ZEFExchangeFile);
+					if (a == ".xdb") t = typeof(FBExchangeFile);
+					if (a == ".xst") t = typeof(STExchangeFile);
+
+					using (var ms = new MemoryStream())
+					using (var sw = new StreamWriter(ms, Encoding.UTF8))
 					{
-						rawXml = File.ReadAllText(dialog.FileName);
-						FileStream stream = File.OpenRead(dialog.FileName);
-						XmlSerializer xmlSerializer3 = new XmlSerializer(typeof(FBExchangeFile));
-						xmlSerializer3.UnknownNode += this.Serializer_UnknownNode;
-						xmlSerializer3.UnknownAttribute += this.Serializer_UnknownAttribute;
-						xmlSerializer3.UnknownElement += this.Serializer_UnknownElement;
-						result = (FBExchangeFile)xmlSerializer3.Deserialize(stream);
-						stream.Close();
+						sw.Write(rawXml);
+						sw.Flush();
+						ms.Position = 0;
+						XmlSerializer xs = new XmlSerializer(t);
+						xs.UnknownNode += this.Serializer_UnknownNode;
+						xs.UnknownAttribute += this.Serializer_UnknownAttribute;
+						xs.UnknownElement += this.Serializer_UnknownElement;
+						result = (ZEFExchangeFile)xs.Deserialize(ms);
 					}
-					if (a == ".xst")
-					{
-						rawXml = File.ReadAllText(dialog.FileName);
-						FileStream stream = File.OpenRead(dialog.FileName);
-						XmlSerializer xmlSerializer4 = new XmlSerializer(typeof(STExchangeFile));
-						xmlSerializer4.UnknownNode += this.Serializer_UnknownNode;
-						xmlSerializer4.UnknownAttribute += this.Serializer_UnknownAttribute;
-						xmlSerializer4.UnknownElement += this.Serializer_UnknownElement;
-						result = (STExchangeFile)xmlSerializer4.Deserialize(stream);
-						stream.Close();
-					}
+
 					if (result != null)
 					{
 						result.filename = dialog.FileName;
@@ -585,6 +569,17 @@ namespace UnityDiff
 				MessageBox.Show(ex.Message, "Ошибка открытия", MessageBoxButton.OK, MessageBoxImage.Hand);
 			}
 			return result;
+		}
+
+		private string NormalizeXmlRoot(string xml)
+		{
+			if (string.IsNullOrEmpty(xml)) return xml;
+			if (xml.Contains("<ZEFExchangeFile>"))
+			{
+				xml = xml.Replace("<ZEFExchangeFile>", "<FEFExchangeFile>");
+				xml = xml.Replace("</ZEFExchangeFile>", "</FEFExchangeFile>");
+			}
+			return xml;
 		}
 
 		// Token: 0x06000021 RID: 33 RVA: 0x00003698 File Offset: 0x00001898
